@@ -1,140 +1,122 @@
 /* ==========================================================================
-   Unified Dark-Gold Fantasy GUI Skin System (gui-skin.css)
-   Extracted from temp/gui-*.png -> /assets/ui/gui-skin/...
+   Dungeon Abyss — Dark-Gold Obsidian & Fine Brass GUI Skin System (v2.0)
+   Architecture:
+   - Flexible UI Chrome (Panels, Buttons, Inputs, Tabs, Tooltips, Modals):
+     Procedural Obsidian Slate + Seamless Tileable Texture + Fine Brass Hairlines
+     + Fixed-Pixel Vector SVG Corner Filigree (ZERO stretching at any ratio)
+   - Fixed-Ratio Game Objects (Hex Map Tiles, Equipment Hex Slots, Guild Crest):
+     Bespoke Dark-Gold Obsidian & Fine Brass WebP Assets (/assets/ui/gui-skin/)
    ========================================================================== */
 
 :root {
-  /* Core Panel & Frame Assets */
-  --gui-panel-9slice: url('/assets/ui/gui-skin/panels/main-panel-9slice.png');
-  --gui-panel-full: url('/assets/ui/gui-skin/panels/main-panel-full.png');
-  --gui-panel-gem-top: url('/assets/ui/gui-skin/panels/main-panel-gem-top.png');
-  --gui-panel-gem-bottom: url('/assets/ui/gui-skin/panels/main-panel-gem-bottom.png');
-  --gui-panel-gem-left: url('/assets/ui/gui-skin/panels/main-panel-gem-left.png');
-  --gui-panel-gem-right: url('/assets/ui/gui-skin/panels/main-panel-gem-right.png');
-  --gui-window-titled: url('/assets/ui/gui-skin/navigation/nav-window-titled.png');
-  --gui-dialog-panel: url('/assets/ui/gui-skin/inputs/panel-tooltip-dialog.png');
+  /* Bespoke v2 Dark-Gold Obsidian & Fine Brass WebP Assets */
+  --gui-obsidian-tile: url('/assets/ui/gui-skin/textures/obsidian-slate-tile.webp');
+  --gui-guild-crest: url('/assets/ui/gui-skin/emblems/guild-astrolabe-crest.webp');
 
-  /* 4x4 Button Matrix Assets */
-  --gui-btn-azure-normal: url('/assets/ui/gui-skin/buttons/btn-azure-normal.png');
-  --gui-btn-azure-hover: url('/assets/ui/gui-skin/buttons/btn-azure-hover.png');
-  --gui-btn-azure-pressed: url('/assets/ui/gui-skin/buttons/btn-azure-pressed.png');
-  --gui-btn-azure-disabled: url('/assets/ui/gui-skin/buttons/btn-azure-disabled.png');
+  /* Exploration Pointy-Top Hex Tiles (260x300) */
+  --gui-hex-stone: url('/assets/ui/gui-skin/exploration/hex-tile-stone.webp');
+  --gui-hex-selectable: url('/assets/ui/gui-skin/exploration/hex-tile-selectable.webp');
+  --gui-hex-current: url('/assets/ui/gui-skin/exploration/hex-tile-current.webp');
+  --gui-hex-boss: url('/assets/ui/gui-skin/exploration/hex-tile-boss.webp');
 
-  --gui-btn-gold-normal: url('/assets/ui/gui-skin/buttons/btn-gold-normal.png');
-  --gui-btn-gold-hover: url('/assets/ui/gui-skin/buttons/btn-gold-hover.png');
-  --gui-btn-gold-pressed: url('/assets/ui/gui-skin/buttons/btn-gold-pressed.png');
-  --gui-btn-gold-disabled: url('/assets/ui/gui-skin/buttons/btn-gold-disabled.png');
+  /* Inventory / Equipment Pointy-Top Hex Slots (260x300) */
+  --gui-slot-normal: url('/assets/ui/gui-skin/slots/hex-slot-normal.webp');
+  --gui-slot-hover: url('/assets/ui/gui-skin/slots/hex-slot-hover.webp');
+  --gui-slot-equipped: url('/assets/ui/gui-skin/slots/hex-slot-equipped.webp');
+  --gui-slot-selected: url('/assets/ui/gui-skin/slots/hex-slot-selected.webp');
+  --gui-slot-disabled: url('/assets/ui/gui-skin/slots/hex-slot-disabled.webp');
 
-  --gui-btn-danger-normal: url('/assets/ui/gui-skin/buttons/btn-danger-normal.png');
-  --gui-btn-danger-hover: url('/assets/ui/gui-skin/buttons/btn-danger-hover.png');
-  --gui-btn-danger-pressed: url('/assets/ui/gui-skin/buttons/btn-danger-pressed.png');
-  --gui-btn-danger-disabled: url('/assets/ui/gui-skin/buttons/btn-danger-disabled.png');
+  /* Vector Fine-Brass Corner Filigree (18x18 fixed pixel, never stretched) */
+  --gui-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M1 17V3.5L3.5 1H17' stroke='%23d6ad60' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M4.5 11V4.5H11' stroke='%23f2d79e' stroke-width='0.8' stroke-opacity='0.45'/%3E%3Cpath d='M4.5 2.5L6.5 4.5L4.5 6.5L2.5 4.5Z' fill='%23e5c37a' fill-opacity='0.9'/%3E%3C/svg%3E");
+  --gui-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M17 17V3.5L14.5 1H1' stroke='%23d6ad60' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M13.5 11V4.5H7' stroke='%23f2d79e' stroke-width='0.8' stroke-opacity='0.45'/%3E%3Cpath d='M13.5 2.5L15.5 4.5L13.5 6.5L11.5 4.5Z' fill='%23e5c37a' fill-opacity='0.9'/%3E%3C/svg%3E");
+  --gui-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M1 1V14.5L3.5 17H17' stroke='%23d6ad60' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M4.5 7V13.5H11' stroke='%23f2d79e' stroke-width='0.8' stroke-opacity='0.45'/%3E%3Cpath d='M4.5 11.5L6.5 13.5L4.5 15.5L2.5 13.5Z' fill='%23e5c37a' fill-opacity='0.9'/%3E%3C/svg%3E");
+  --gui-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M17 1V14.5L14.5 17H1' stroke='%23d6ad60' stroke-width='1.2' stroke-opacity='0.82'/%3E%3Cpath d='M13.5 7V13.5H7' stroke='%23f2d79e' stroke-width='0.8' stroke-opacity='0.45'/%3E%3Cpath d='M13.5 11.5L15.5 13.5L13.5 15.5L11.5 13.5Z' fill='%23e5c37a' fill-opacity='0.9'/%3E%3C/svg%3E");
 
-  --gui-btn-slate-normal: url('/assets/ui/gui-skin/buttons/btn-slate-normal.png');
-  --gui-btn-slate-hover: url('/assets/ui/gui-skin/buttons/btn-slate-hover.png');
-  --gui-btn-slate-pressed: url('/assets/ui/gui-skin/buttons/btn-slate-pressed.png');
-  --gui-btn-slate-disabled: url('/assets/ui/gui-skin/buttons/btn-slate-disabled.png');
+  /* Compact Vector Corner Ticks for Tooltips & Buttons (10x10 fixed pixel) */
+  --gui-tick-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M1 9V2.2L2.2 1H9' stroke='%23e4c37d' stroke-width='1.1' stroke-opacity='0.78'/%3E%3C/svg%3E");
+  --gui-tick-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M9 9V2.2L7.8 1H1' stroke='%23e4c37d' stroke-width='1.1' stroke-opacity='0.78'/%3E%3C/svg%3E");
+  --gui-tick-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M1 1V7.8L2.2 9H9' stroke='%23e4c37d' stroke-width='1.1' stroke-opacity='0.78'/%3E%3C/svg%3E");
+  --gui-tick-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M9 1V7.8L7.8 9H1' stroke='%23e4c37d' stroke-width='1.1' stroke-opacity='0.78'/%3E%3C/svg%3E");
 
-  /* Input & Navigation Assets */
-  --gui-input-normal: url('/assets/ui/gui-skin/inputs/input-text-normal.png');
-  --gui-input-focus: url('/assets/ui/gui-skin/inputs/input-text-focus.png');
-  --gui-input-short: url('/assets/ui/gui-skin/inputs/input-text-short.png');
-  --gui-input-search: url('/assets/ui/gui-skin/inputs/input-search-box.png');
-  --gui-select-normal: url('/assets/ui/gui-skin/inputs/input-select-normal.png');
-  --gui-select-hover: url('/assets/ui/gui-skin/inputs/input-select-hover.png');
-  --gui-tab-normal: url('/assets/ui/gui-skin/inputs/input-tab-normal.png');
-  --gui-tab-active: url('/assets/ui/gui-skin/inputs/input-tab-active.png');
-  --gui-tab-pressed: url('/assets/ui/gui-skin/inputs/input-tab-pressed.png');
+  /* Vector Select Chevron */
+  --gui-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23d6ad60' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
-  /* Close Button Assets */
-  --gui-close-normal: url('/assets/ui/gui-skin/combat/hud-skill-slot-normal.png');
-  --gui-close-hover: url('/assets/ui/gui-skin/combat/hud-skill-slot-active.png');
-  --gui-close-pressed: url('/assets/ui/gui-skin/combat/hud-skill-slot-cooldown.png');
-
-  /* Hex Tiles & Map Event Nodes */
-  --gui-hex-empty: url('/assets/ui/gui-skin/exploration/hex-tile-fog-unexplored.png');
-  --gui-hex-stone: url('/assets/ui/gui-skin/exploration/hex-tile-terrain-revealed.png');
-  --gui-hex-selected: url('/assets/ui/gui-skin/exploration/hex-tile-terrain-current.png');
-  --gui-hex-terrain: url('/assets/ui/gui-skin/exploration/hex-tile-terrain-selectable.png');
-  --gui-hex-castle: url('/assets/ui/gui-skin/exploration/hex-tile-special-castle.png');
-  --gui-hex-locked: url('/assets/ui/gui-skin/exploration/hex-tile-locked-sealed.png');
-
-  /* Fantasy Hex Slot Frames (from temp/奇幻六角欄位介面素材表.png for Backpack & Shop) */
-  --gui-slot-normal: url('/assets/ui/gui-skin/slots/hex-slot-normal.png');
-  --gui-slot-hover: url('/assets/ui/gui-skin/slots/hex-slot-hover.png');
-  --gui-slot-selected: url('/assets/ui/gui-skin/slots/hex-slot-selected.png');
-  --gui-slot-equipped: url('/assets/ui/gui-skin/slots/hex-slot-equipped.png');
-  --gui-slot-magic: url('/assets/ui/gui-skin/slots/hex-slot-magic.png');
-  --gui-slot-disabled: url('/assets/ui/gui-skin/slots/hex-slot-disabled.png');
-  --gui-slot-ornate-ring: url('/assets/ui/gui-skin/slots/hex-slot-ornate-ring.png');
-  --gui-slot-frame-common: url('/assets/ui/gui-skin/slots/hex-frame-common.png');
-  --gui-slot-frame-uncommon: url('/assets/ui/gui-skin/slots/hex-frame-uncommon.png');
-  --gui-slot-frame-rare: url('/assets/ui/gui-skin/slots/hex-frame-rare.png');
-  --gui-slot-frame-epic: url('/assets/ui/gui-skin/slots/hex-frame-epic.png');
-  --gui-slot-frame-legendary: url('/assets/ui/gui-skin/slots/hex-frame-legendary.png');
-  --gui-slot-frame-mythic: url('/assets/ui/gui-skin/slots/hex-frame-mythic.png');
-
-  --gui-node-camp: url('/assets/ui/gui-skin/exploration/map-node-campfire-rest.png');
-  --gui-node-chest: url('/assets/ui/gui-skin/exploration/map-node-treasure-chest.png');
-  --gui-node-shop: url('/assets/ui/gui-skin/exploration/map-node-ruined-keep.png');
-  --gui-node-boss: url('/assets/ui/gui-skin/exploration/map-node-boss-skull.png');
-  --gui-node-event: url('/assets/ui/gui-skin/exploration/map-node-mystery-event.png');
-  --gui-node-battle: url('/assets/ui/gui-skin/exploration/map-node-dungeon-cave.png');
-
-  /* Decorative & Lobby & Combat */
-  --gui-banner-parchment: url('/assets/ui/gui-skin/decorative/banner-parchment-scroll.png');
-  --gui-plaque-brass: url('/assets/ui/gui-skin/decorative/plaque-brass-nameplate.png');
-  --gui-pedestal-stone: url('/assets/ui/gui-skin/decorative/pedestal-boss-stone-blue.png');
-  --gui-signboard-brass: url('/assets/ui/gui-skin/decorative/signboard-hanging-brass.png');
-  --gui-divider-crest: url('/assets/ui/gui-skin/ornaments/ornament-divider-crest-top.png');
-  --gui-divider-slim: url('/assets/ui/gui-skin/ornaments/ornament-divider-slim-diamond.png');
-  --gui-portrait-rect: url('/assets/ui/gui-skin/combat/hud-portrait-rect-gold.png');
+  /* Obsidian & Brass Surface Tokens */
+  --gui-obsidian-0: #0c0f16;
+  --gui-obsidian-1: #131720;
+  --gui-obsidian-2: #1a202c;
+  --gui-obsidian-3: #232a38;
+  --gui-brass-dim: rgba(203, 185, 138, 0.28);
+  --gui-brass-line: rgba(214, 173, 96, 0.54);
+  --gui-brass-bright: #f2d79e;
+  --gui-brass-core: #d6ad60;
+  --gui-azure-glow: #49c2c1;
+  --gui-crimson-core: #d46b6b;
+  --gui-ivory: #f4ead6;
+  --gui-ivory-muted: #c8bda7;
 }
 
 /* ==========================================================================
-   0. Top Navigation Header Bar (.app-header)
+   0. Top Navigation Header Bar (.app-header) & System Menu
    ========================================================================== */
 .app-header {
-  background: linear-gradient(180deg, rgba(24, 30, 42, 0.96) 0%, rgba(12, 16, 23, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.48) !important;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 230, 175, 0.18) !important;
+  background:
+    linear-gradient(180deg, rgba(20, 25, 35, 0.94) 0%, rgba(11, 14, 21, 0.97) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.36) !important;
+  border-bottom-color: rgba(214, 173, 96, 0.56) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(242, 215, 158, 0.14) !important;
+  backdrop-filter: blur(8px);
 }
 
 .app-header::after {
-  background: linear-gradient(90deg, transparent, rgba(214, 173, 96, 0.55), transparent) !important;
+  background: linear-gradient(90deg, transparent, rgba(214, 173, 96, 0.62), transparent) !important;
 }
 
 .logo .icon.brandmark {
-  background: #121722 !important;
-  border: 4px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 10px !important;
+  background: linear-gradient(145deg, #1b2230, #0d1119) !important;
+  border: 1px solid rgba(214, 173, 96, 0.62) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
   padding: 4px !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(12, 15, 22, 0.85),
+    0 0 12px rgba(214, 173, 96, 0.16) !important;
 }
 .logo .icon.brandmark::before {
   display: none !important;
 }
 
 .en-sub {
-  color: #e0b96c !important;
+  color: var(--gui-brass-core) !important;
+  letter-spacing: 0.14em;
 }
 
 .header-actions .btn-icon {
-  background-color: transparent !important;
-  background-image: var(--gui-btn-slate-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  border: none !important;
-  color: #f4e6ca !important;
-  min-height: 36px !important;
-  padding: 6px 14px !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(30, 37, 50, 0.92) 0%, rgba(16, 20, 29, 0.96) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(30, 37, 50, 0.92) 0%, rgba(16, 20, 29, 0.96) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.42) !important;
+  border-radius: 3px !important;
+  color: var(--gui-ivory) !important;
+  min-height: 38px !important;
+  padding: 6px 13px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.42) !important;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
 }
 .header-actions .btn-icon:hover:not(:disabled) {
-  background-image: var(--gui-btn-slate-hover) !important;
-  color: #fff8e6 !important;
+  background: linear-gradient(180deg, rgba(44, 52, 68, 0.96) 0%, rgba(22, 28, 39, 0.98) 100%) !important;
+  border-color: var(--gui-brass-bright) !important;
+  color: #fff9ec !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 204, 0.24),
+    0 0 12px rgba(214, 173, 96, 0.24) !important;
+}
+.header-actions .btn-icon:focus-visible {
+  outline: 2px solid var(--gui-brass-bright) !important;
+  outline-offset: 2px !important;
 }
 .header-actions .btn-header-burger {
   min-width: 40px !important;
@@ -142,19 +124,38 @@
 }
 
 .header-burger-menu {
-  background-color: #121722 !important;
-  background-image: none !important;
-  border: 14px solid transparent !important;
-  border-image-source: var(--gui-dialog-panel) !important;
-  border-image-slice: 68 68 68 68 fill !important;
-  border-image-width: 20px !important;
-  padding: 10px 12px !important;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8) !important;
+  background-color: var(--gui-obsidian-1) !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(22, 27, 38, 0.97) 0%, rgba(12, 15, 22, 0.99) 100%) !important;
+  background-position:
+    5px 5px,
+    calc(100% - 5px) 5px,
+    5px calc(100% - 5px),
+    calc(100% - 5px) calc(100% - 5px),
+    0 0 !important;
+  background-size:
+    10px 10px,
+    10px 10px,
+    10px 10px,
+    10px 10px,
+    auto !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid rgba(214, 173, 96, 0.56) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
+  padding: 14px 14px !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(10, 13, 19, 0.85),
+    0 20px 48px rgba(0, 0, 0, 0.82) !important;
 }
 
 #viewLobby .lobby-layout,
 .map-layout {
-  gap: 34px !important;
+  gap: 24px !important;
 }
 
 #transferLeaderModalDesc {
@@ -162,7 +163,7 @@
 }
 
 /* ==========================================================================
-   1. Nine-Slice Main Panel + 1:1 Unstretched Center-Edge Diamond Ornaments
+   1. Primary Obsidian & Fine-Brass Panels (Zero-Stretch Procedural Architecture)
    ========================================================================== */
 .gui-skin-panel,
 .kraft-paper,
@@ -181,202 +182,167 @@
 .abyss-dialogue-card,
 .checkpoint-card,
 .end-card,
-.player-action-card,
-.battle-log-card {
+#battleLogCard.is-open {
   position: relative;
-  background-color: #161c26 !important;
+  background-color: var(--gui-obsidian-1) !important;
   background-image:
-    radial-gradient(circle at 50% 32%, rgba(56, 76, 104, 0.34), rgba(14, 18, 26, 0.94) 78%),
-    var(--gui-panel-9slice) !important;
-  background-size: 100% 100%, 100% 100% !important;
-  background-repeat: no-repeat !important;
-  border: 26px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 32px 32px 32px 32px !important;
-  border-image-outset: 0 !important;
-  border-image-repeat: stretch !important;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
-  color: #efe4cf !important;
+    var(--gui-corner-tl),
+    var(--gui-corner-tr),
+    var(--gui-corner-bl),
+    var(--gui-corner-br),
+    linear-gradient(180deg, rgba(24, 30, 42, 0.78) 0%, rgba(12, 15, 22, 0.90) 100%),
+    var(--gui-obsidian-tile) !important;
+  background-position:
+    7px 7px,
+    calc(100% - 7px) 7px,
+    7px calc(100% - 7px),
+    calc(100% - 7px) calc(100% - 7px),
+    0 0,
+    0 0 !important;
+  background-size:
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    100% 100%,
+    256px 256px !important;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat !important;
+  border: 1px solid rgba(214, 173, 96, 0.56) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 13, 19, 0.92),
+    inset 0 0 0 4px rgba(214, 173, 96, 0.11),
+    inset 0 1px 0 rgba(255, 236, 190, 0.18),
+    0 20px 52px rgba(0, 0, 0, 0.72) !important;
+  color: var(--gui-ivory) !important;
 }
 
-#battleLogCard:not(.is-open){
-  border: none !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-
-#battleLogCard:not(.is-open)::before{
-  opacity: 0;
-}
-
-#battleLogCard:not(.is-open)::after{
-  opacity: 0;
-}
-
-#battleLogCard:not(.is-open) .gui-skin-panel-rail-gems{
-  opacity: 0;
-}
-
-/* Fixed-ratio 1:1 Top & Bottom Center-Edge Diamond Ornaments (never stretched!) */
-.gui-skin-panel::before,
+/* Remove legacy pseudo-element heavy overlays on main panels */
 .kraft-paper::before,
-#viewLobby .team-card::before,
-#viewLobby .role-command-panel::before,
-.recruit-card::before,
-.lobby-menu-card::before,
-.server-list-card::before,
-.lobby-panel::before,
-.modal-card::before,
-.map-story::before,
-.map-side::before,
-.event-card:not(.is-borderless-event)::before,
-#viewEvent:has(.shop-container) .event-card::before,
-.event-card.is-shop-event::before,
-.abyss-dialogue-card::before,
-.checkpoint-card::before,
-.end-card::before,
-.player-action-card::before,
-.battle-log-card::before {
-  content: '' !important;
-  position: absolute !important;
-  top: -32px !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: translateX(-50%) !important;
-  width: 98px !important;
-  height: 36px !important;
-  background-image: var(--gui-panel-gem-top) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center top !important;
-  border: none !important;
-  box-shadow: none !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-}
-
-.gui-skin-panel::after,
 .kraft-paper::after,
-#viewLobby .team-card::after,
-#viewLobby .role-command-panel::after,
 .recruit-card::after,
 .lobby-menu-card::after,
 .server-list-card::after,
+.team-card::after,
+.role-command-panel::after,
 .lobby-panel::after,
 .modal-card::after,
 .map-story::after,
 .map-side::after,
-.event-card:not(.is-borderless-event)::after,
-#viewEvent:has(.shop-container) .event-card::after,
-.event-card.is-shop-event::after,
+.event-card::after,
 .abyss-dialogue-card::after,
 .checkpoint-card::after,
 .end-card::after,
+.gui-skin-panel::after,
+.player-action-card::before,
 .player-action-card::after,
+.battle-log-card::before,
 .battle-log-card::after {
-  content: '' !important;
-  position: absolute !important;
-  bottom: -32px !important;
-  left: 50% !important;
-  right: auto !important;
-  top: auto !important;
-  transform: translateX(-50%) !important;
-  width: 98px !important;
-  height: 36px !important;
-  background-image: var(--gui-panel-gem-bottom) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center bottom !important;
-  border: none !important;
-  box-shadow: none !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-}
-
-/* Side Center-Edge Diamond Ornaments for full 4-side ornate panels */
-.gui-skin-panel-rail-gems {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-.gui-skin-panel-rail-gems::before {
-  content: '';
-  position: absolute;
-  left: -32px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 68px;
-  background: var(--gui-panel-gem-left) center / contain no-repeat;
-}
-.gui-skin-panel-rail-gems::after {
-  content: '';
-  position: absolute;
-  right: -32px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 68px;
-  background: var(--gui-panel-gem-right) center / contain no-repeat;
-}
-
-/* Preserve hidden state on narrated map side column */
-#viewRoute.is-narrating .map-side {
-  border-width: 0 !important;
-  border-image-width: 0 !important;
-  padding: 0 !important;
-}
-#viewRoute.is-narrating .map-side::before,
-#viewRoute.is-narrating .map-side::after,
-#viewRoute.is-narrating .map-side .gui-skin-panel-rail-gems {
   display: none !important;
 }
 
-/* Typography on Dark-Gold Panels */
-.kraft-paper h1,
-.kraft-paper h2,
-.kraft-paper h3,
-.kraft-paper .recruit-main-title,
-.kraft-paper .server-list-title,
-.kraft-paper #rolePanelTitle,
-.kraft-paper #lobbyRoleName,
-.lobby-panel h1,
-.lobby-panel h2,
-.lobby-panel h3,
-.gui-skin-panel h1,
-.gui-skin-panel h2,
-.gui-skin-panel h3,
-.modal-card .modal-title,
-.map-story .story-title,
-.map-side .section-title {
-  color: #f6e7c8 !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
+/* Top-edge fine-brass crown hairline accent on major cards */
+.gui-skin-panel::before,
+.recruit-card::before,
+.lobby-menu-card::before,
+.server-list-card::before,
+.modal-card::before,
+.abyss-dialogue-card::before,
+.checkpoint-card::before,
+.end-card::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: -1px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(220px, 54%) !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, rgba(242, 215, 158, 0.92) 50%, transparent) !important;
+  border: none !important;
+  box-shadow: 0 0 10px rgba(214, 173, 96, 0.45) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
 }
 
-.kraft-paper p,
-.kraft-paper label,
-.kraft-paper .recruit-sub-title,
-.kraft-paper .recruit-body-desc,
-.kraft-paper .lobby-menu-subtitle,
-.kraft-paper .card-tip,
-.kraft-paper .start-tip,
-.lobby-panel p,
-.lobby-panel label {
-  color: #dfd2bc !important;
+/* Recruit Bulletin: Obsidian Guild Crest & Harmonized Typography (replaces old kraft paper) */
+.recruit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(214, 173, 96, 0.34) !important;
+  padding-bottom: 16px !important;
 }
 
-.kraft-sub-panel {
-  background: rgba(14, 19, 28, 0.82) !important;
-  border: 1px solid rgba(212, 172, 98, 0.38) !important;
-  color: #f2e5cb !important;
+.recruit-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.recruit-header-left::before {
+  content: '';
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  background: var(--gui-guild-crest) center / contain no-repeat;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(73, 194, 193, 0.2));
+}
+
+.recruit-sub-title {
+  color: var(--gui-brass-core) !important;
+  letter-spacing: 0.16em !important;
+}
+
+.recruit-main-title {
+  color: var(--gui-ivory) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72) !important;
+}
+
+.recruit-badge-text,
+.recruit-code {
+  color: var(--gui-brass-bright) !important;
+}
+
+.kraft-sub-panel,
+.recruit-body-highlight {
+  background: linear-gradient(180deg, rgba(16, 21, 30, 0.92), rgba(11, 14, 21, 0.96)) !important;
+  border: 1px solid rgba(214, 173, 96, 0.32) !important;
+  border-left: 3px solid var(--gui-brass-core) !important;
+  border-radius: 2px !important;
+  color: #efe4ce !important;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+.recruit-body-desc,
+.recruit-label {
+  color: var(--gui-ivory-muted) !important;
+}
+
+/* Keep Battle Action Panel & Collapsed Battle Log lightweight (no heavy frame!) */
+#viewBattle #playerActionCard,
+#viewBattle #battleLogCard:not(.is-open) {
+  background: none !important;
+  background-image: none !important;
+  border: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
+}
+
+#viewBattle #battleLogCard.is-open {
+  padding: 12px !important;
 }
 
 /* ==========================================================================
-   2. Four-State Button System (Normal, Hover, Pressed, Disabled)
-   Explicitly overrides shorthand `background: ... !important` in base/lobby.css
+   2. Zero-Stretch 4-Variant × 4-State Forged Obsidian & Brass Button System
    ========================================================================== */
 .gui-skin-btn,
 .btn,
@@ -391,45 +357,61 @@ button.ui-button,
 .btn-inv-action,
 .btn-chest-action,
 .btn-rand-action,
-.btn-confirm-hex-vote {
+.btn-confirm-hex-vote,
+.btn-tooltip-sell,
+.btn-tooltip-use,
+.btn-tooltip-discard {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 74px;
-  padding: 9px 26px 10px 26px !important;
-  border: none !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-azure-normal) !important;
-  background-size: 100% 100% !important;
+  min-height: 44px;
+  padding: 10px 22px !important;
+  border: 1px solid rgba(154, 168, 192, 0.44) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
+  background-color: #192231 !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(40, 52, 72, 0.94) 0%, rgba(22, 30, 44, 0.98) 54%, rgba(15, 20, 31, 0.99) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #f7ebd2 !important;
-  font-family: var(--font-display, 'Cinzel', 'Noto Serif TC', serif);
-  font-weight: 800 !important;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.92) !important;
-  box-shadow: none !important;
+  color: var(--gui-ivory) !important;
+  font-family: var(--font-body, 'Noto Sans TC', sans-serif);
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 206, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.42) !important;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   opacity: 1 !important;
-  transition: transform 0.1s ease, filter 0.15s ease;
-}
-
-/* Compact buttons inside inventory inspector / shop / headers */
-.btn-inv-action,
-.btn-shop-action,
-.btn-small,
-.btn-tiny {
-  min-height: 36px !important;
-  padding: 6px 18px 7px 18px !important;
-  font-size: 12px !important;
+  transition:
+    transform 110ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease,
+    background-color 140ms ease !important;
 }
 
 .gui-skin-btn::before,
@@ -441,8 +423,22 @@ button.parchment-btn::after {
   display: none !important;
 }
 
-/* Variant 1: Primary Azure (Default) */
+/* Compact Buttons (Inventory, Shop, Inline Toolbars) */
+.btn-inv-action,
+.btn-shop-action,
+.btn-small,
+.btn-tiny,
+.btn-tooltip-sell,
+.btn-tooltip-use,
+.btn-tooltip-discard {
+  min-height: 38px !important;
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+}
+
+/* Default / Azure Arcane Hover, Pressed, Focus, Disabled */
 .gui-skin-btn:hover:not(:disabled),
+.gui-skin-btn.force-hover,
 .btn:hover:not(:disabled),
 button.btn:hover:not(:disabled),
 .parchment-btn:hover:not(:disabled),
@@ -452,20 +448,38 @@ button.ui-button:hover:not(:disabled),
 .lobby-menu-btn:hover:not(:disabled),
 #viewLobby .btn:hover:not(:disabled),
 .btn-shop-action:hover:not(:disabled),
-.btn-inv-action:hover:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-azure-hover) !important;
-  background-size: 100% 100% !important;
+.btn-inv-action:hover:not(:disabled),
+.btn-tooltip-use:hover:not(:disabled) {
+  border-color: rgba(236, 198, 120, 0.86) !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(56, 72, 98, 0.96) 0%, rgba(28, 38, 56, 0.98) 54%, rgba(19, 26, 39, 0.99) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff8e6 !important;
-  border: none !important;
-  filter: drop-shadow(0 0 8px rgba(242, 186, 82, 0.35));
+  color: #fff9eb !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.28),
+    0 0 14px rgba(214, 173, 96, 0.24),
+    0 6px 16px rgba(0, 0, 0, 0.5) !important;
 }
 
 .gui-skin-btn:active:not(:disabled),
 .gui-skin-btn.is-pressed:not(:disabled),
+.gui-skin-btn.force-pressed,
 .btn:active:not(:disabled),
 button.btn:active:not(:disabled),
 .parchment-btn:active:not(:disabled),
@@ -475,46 +489,45 @@ button.ui-button:active:not(:disabled),
 .lobby-menu-btn:active:not(:disabled),
 #viewLobby .btn:active:not(:disabled),
 .btn-shop-action:active:not(:disabled),
-.btn-inv-action:active:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-azure-pressed) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+.btn-inv-action:active:not(:disabled),
+.btn-tooltip-use:active:not(:disabled) {
   transform: translateY(1px) !important;
-  color: #d7c7aa !important;
-  border: none !important;
-}
-
-.gui-skin-btn:disabled,
-.gui-skin-btn.is-disabled,
-.btn:disabled,
-button.btn:disabled,
-.parchment-btn:disabled,
-button.parchment-btn:disabled,
-.ui-button:disabled,
-button.ui-button:disabled,
-.lobby-menu-btn:disabled,
-#viewLobby .btn:disabled,
-.btn-shop-action:disabled,
-.btn-inv-action:disabled {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-azure-disabled) !important;
-  background-size: 100% 100% !important;
+  border-color: rgba(214, 173, 96, 0.72) !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(16, 22, 33, 0.98) 0%, rgba(24, 33, 48, 0.98) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: rgba(185, 190, 200, 0.62) !important;
-  border: none !important;
-  cursor: not-allowed !important;
-  pointer-events: none;
-  opacity: 1 !important;
-  filter: none !important;
-  transform: none !important;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.72),
+    0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  color: #dfd2b8 !important;
 }
 
-/* Variant 2: Gold / Loot / Primary CTA */
+.gui-skin-btn:focus-visible,
+.btn:focus-visible,
+.parchment-btn:focus-visible,
+.ui-button:focus-visible,
+.lobby-menu-btn:focus-visible {
+  outline: 2px solid var(--gui-brass-bright) !important;
+  outline-offset: 2px !important;
+}
+
+/* Variant 2: Forged Brass Gold (Primary CTA) */
 .gui-skin-btn--gold,
 .btn-gold,
 .btn.gold,
@@ -529,6 +542,7 @@ button.ui-button:disabled,
 .btn-shop-buy,
 .btn-inv-equip,
 .btn-inv-sell,
+.btn-tooltip-sell,
 .btn-confirm-hex-vote,
 .recruit-btn-submit,
 #btnSubmitRecruit,
@@ -543,17 +557,37 @@ button.ui-button:disabled,
 #btnSaveProfileModal,
 #btnJoinRoom,
 #btnSaveAvatar {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-gold-normal) !important;
-  background-size: 100% 100% !important;
+  border-color: rgba(235, 194, 108, 0.82) !important;
+  background-color: #5f4721 !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(162, 124, 58, 0.96) 0%, rgba(114, 83, 35, 0.98) 54%, rgba(78, 56, 23, 0.99) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff6df !important;
-  border: none !important;
+  color: #fff8e6 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 212, 0.42),
+    inset 0 -1px 0 rgba(42, 28, 10, 0.72),
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(214, 173, 96, 0.16) !important;
 }
 
 .gui-skin-btn--gold:hover:not(:disabled),
+.gui-skin-btn--gold.force-hover,
 .btn-gold:hover:not(:disabled),
 .btn.gold:hover:not(:disabled),
 .btn-primary:hover:not(:disabled),
@@ -567,6 +601,7 @@ button.ui-button:disabled,
 .btn-shop-buy:hover:not(:disabled),
 .btn-inv-equip:hover:not(:disabled),
 .btn-inv-sell:hover:not(:disabled),
+.btn-tooltip-sell:hover:not(:disabled),
 .btn-confirm-hex-vote:hover:not(:disabled),
 .recruit-btn-submit:hover:not(:disabled),
 #btnSubmitRecruit:hover:not(:disabled),
@@ -581,338 +616,272 @@ button.ui-button:disabled,
 #btnSaveProfileModal:hover:not(:disabled),
 #btnJoinRoom:hover:not(:disabled),
 #btnSaveAvatar:hover:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-gold-hover) !important;
-  background-size: 100% 100% !important;
+  border-color: #ffe3a3 !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(196, 152, 74, 0.98) 0%, rgba(142, 104, 44, 0.99) 54%, rgba(98, 70, 28, 1) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fffdf4 !important;
-  border: none !important;
-  filter: drop-shadow(0 0 10px rgba(255, 196, 77, 0.45));
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 228, 0.54),
+    0 0 20px rgba(242, 200, 110, 0.34),
+    0 6px 18px rgba(0, 0, 0, 0.55) !important;
 }
 
 .gui-skin-btn--gold:active:not(:disabled),
-.gui-skin-btn--gold.is-pressed:not(:disabled),
+.gui-skin-btn--gold.force-pressed,
 .btn-gold:active:not(:disabled),
 .btn.gold:active:not(:disabled),
 .btn-primary:active:not(:disabled),
 .btn.primary:active:not(:disabled),
-.ui-button--primary:active:not(:disabled),
-.btn-warning:active:not(:disabled),
-.ui-button--warning:active:not(:disabled),
-.btn-success:active:not(:disabled),
-.ui-button--success:active:not(:disabled),
-.btn-loot:active:not(:disabled),
-.btn-shop-buy:active:not(:disabled),
-.btn-inv-equip:active:not(:disabled),
-.btn-inv-sell:active:not(:disabled),
-.btn-confirm-hex-vote:active:not(:disabled),
-.recruit-btn-submit:active:not(:disabled),
-#btnSubmitRecruit:active:not(:disabled),
-#btnCreateRoom:active:not(:disabled),
-#viewLobby #btnStartGame:active:not(:disabled),
-#viewLobby #btnToggleReady:active:not(:disabled),
-#btnStartGame:active:not(:disabled),
 #btnConfirmLock:active:not(:disabled),
-#btnOpenChest:active:not(:disabled),
-#btnAdvanceAbyss:active:not(:disabled),
-#btnExecuteReforge:active:not(:disabled),
-#btnSaveProfileModal:active:not(:disabled),
-#btnJoinRoom:active:not(:disabled),
-#btnSaveAvatar:active:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-gold-pressed) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+#btnStartGame:active:not(:disabled),
+#btnSubmitRecruit:active:not(:disabled) {
   transform: translateY(1px) !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(84, 60, 24, 0.98) 0%, rgba(114, 83, 35, 0.98) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.72) !important;
 }
 
+/* Variant 3: Abyssal Crimson (Danger / Destructive) */
+.gui-skin-btn--danger,
+.btn-danger,
+.btn.danger,
+.ui-button--danger,
+.btn-icon-danger,
+.btn-inv-discard,
+.btn-tooltip-discard,
+#btnLeaveParty,
+#btnEndBattle,
+#btnConfirmEndBattle,
+#btnDeleteAccount,
+#btnExitToRecruit,
+#btnLobbyExitRoom {
+  border-color: rgba(212, 107, 107, 0.68) !important;
+  background-color: #3f191d !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(114, 42, 48, 0.94) 0%, rgba(74, 26, 30, 0.98) 56%, rgba(52, 18, 22, 0.99) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: #ffeceb !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 196, 196, 0.22),
+    inset 0 -1px 0 rgba(24, 6, 8, 0.72),
+    0 4px 12px rgba(0, 0, 0, 0.46) !important;
+}
+
+.gui-skin-btn--danger:hover:not(:disabled),
+.gui-skin-btn--danger.force-hover,
+.btn-danger:hover:not(:disabled),
+.btn.danger:hover:not(:disabled),
+.ui-button--danger:hover:not(:disabled),
+.btn-icon-danger:hover:not(:disabled),
+.btn-inv-discard:hover:not(:disabled),
+.btn-tooltip-discard:hover:not(:disabled),
+#btnLeaveParty:hover:not(:disabled),
+#btnEndBattle:hover:not(:disabled),
+#btnConfirmEndBattle:hover:not(:disabled),
+#btnExitToRecruit:hover:not(:disabled),
+#btnLobbyExitRoom:hover:not(:disabled) {
+  border-color: #f09595 !important;
+  background-image:
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(142, 52, 60, 0.96) 0%, rgba(92, 32, 38, 0.98) 56%, rgba(64, 22, 26, 1) 100%) !important;
+  background-position:
+    3px 3px,
+    calc(100% - 3px) 3px,
+    3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    0 0 !important;
+  background-size:
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    8px 8px,
+    100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 214, 0.3),
+    0 0 16px rgba(212, 107, 107, 0.32) !important;
+}
+
+/* Variant 4: Obsidian Slate (Secondary / Ghost / Cancel) */
+.gui-skin-btn--slate,
+.btn-secondary,
+.btn.secondary,
+.btn.ghost,
+.btn-ghost,
+.ui-button--secondary,
+.btn-cancel,
+#btnCancelTarget,
+#btnCancelEndBattle,
+#btnUnlockAction,
+#btnRefreshRooms,
+#btnBackToLobbyMenu,
+.burger-menu-btn:not(.btn-icon-danger) {
+  border-color: rgba(203, 185, 138, 0.34) !important;
+  background-color: #171c26 !important;
+  background-image:
+    linear-gradient(180deg, rgba(32, 38, 50, 0.92) 0%, rgba(19, 23, 32, 0.96) 100%) !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: #dfd4be !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 206, 0.10),
+    0 2px 8px rgba(0, 0, 0, 0.36) !important;
+}
+
+.gui-skin-btn--slate:hover:not(:disabled),
+.gui-skin-btn--slate.force-hover,
+.btn-secondary:hover:not(:disabled),
+.btn.secondary:hover:not(:disabled),
+.btn.ghost:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled),
+.ui-button--secondary:hover:not(:disabled),
+.btn-cancel:hover:not(:disabled),
+#btnCancelTarget:hover:not(:disabled),
+#btnCancelEndBattle:hover:not(:disabled),
+#btnUnlockAction:hover:not(:disabled),
+#btnRefreshRooms:hover:not(:disabled),
+#btnBackToLobbyMenu:hover:not(:disabled),
+.burger-menu-btn:not(.btn-icon-danger):hover:not(:disabled) {
+  border-color: rgba(214, 173, 96, 0.72) !important;
+  background-image:
+    linear-gradient(180deg, rgba(44, 52, 68, 0.96) 0%, rgba(25, 31, 43, 0.98) 100%) !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: #fff8e8 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 210, 0.18),
+    0 0 12px rgba(214, 173, 96, 0.18) !important;
+}
+
+/* Unified Disabled State (Highest Priority across all variants & ID buttons) */
+.gui-skin-btn:disabled,
+.gui-skin-btn.is-disabled,
+.gui-skin-btn.force-disabled,
 .gui-skin-btn--gold:disabled,
+.gui-skin-btn--danger:disabled,
+.gui-skin-btn--slate:disabled,
+.btn:disabled,
+button.btn:disabled,
 .btn-gold:disabled,
 .btn.gold:disabled,
 .btn-primary:disabled,
 .btn.primary:disabled,
-.ui-button--primary:disabled,
-.btn-warning:disabled,
-.ui-button--warning:disabled,
-.btn-success:disabled,
-.ui-button--success:disabled,
-.btn-loot:disabled,
-.btn-shop-buy:disabled,
-.btn-confirm-hex-vote:disabled,
-.recruit-btn-submit:disabled,
-#btnSubmitRecruit:disabled,
-#btnCreateRoom:disabled,
+.parchment-btn:disabled,
+button.parchment-btn:disabled,
+.ui-button:disabled,
+button.ui-button:disabled,
+.lobby-menu-btn:disabled,
+#viewLobby .btn:disabled,
 #viewLobby #btnStartGame:disabled,
 #viewLobby #btnToggleReady:disabled,
 #btnStartGame:disabled,
 #btnConfirmLock:disabled,
 #btnOpenChest:disabled,
-#btnExecuteReforge:disabled {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-gold-disabled) !important;
+#btnSubmitRecruit:disabled,
+#btnAdvanceAbyss:disabled,
+.btn-confirm-hex-vote:disabled,
+#btnConfirmHexVote:disabled,
+.btn-shop-action:disabled,
+.btn-inv-action:disabled {
+  border-color: rgba(140, 148, 162, 0.24) !important;
+  background-color: #151922 !important;
+  background-image: linear-gradient(180deg, rgba(28, 33, 43, 0.88) 0%, rgba(18, 21, 28, 0.94) 100%) !important;
+  background-position: 0 0 !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: rgba(195, 195, 200, 0.62) !important;
-  opacity: 1 !important;
-  border: none !important;
+  color: rgba(186, 190, 200, 0.48) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  transform: none !important;
+  filter: none !important;
 }
 
-/* Variant 3: Danger / Crimson */
-.gui-skin-btn--danger,
-.btn-danger:not(#btnStartGame),
-button.btn.btn-danger:not(#btnStartGame),
-.ui-button--danger,
-.btn-inv-discard,
-#btnExitToRecruit,
-#btnLobbyExitRoom,
-#viewLobby #btnLobbyExitRoom,
-#btnConfirmRetreat,
-#btnConfirmDiscard,
-#btnLeaveParty,
-#btnEndBattle {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-danger-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #ffe8e5 !important;
-  border: none !important;
-}
-
-.gui-skin-btn--danger:hover:not(:disabled),
-.btn-danger:not(#btnStartGame):hover:not(:disabled),
-button.btn.btn-danger:not(#btnStartGame):hover:not(:disabled),
-.ui-button--danger:hover:not(:disabled),
-.btn-inv-discard:hover:not(:disabled),
-#btnExitToRecruit:hover:not(:disabled),
-#btnLobbyExitRoom:hover:not(:disabled),
-#viewLobby #btnLobbyExitRoom:hover:not(:disabled),
-#btnConfirmRetreat:hover:not(:disabled),
-#btnConfirmDiscard:hover:not(:disabled),
-#btnLeaveParty:hover:not(:disabled),
-#btnEndBattle:hover:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-danger-hover) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff2f0 !important;
-  border: none !important;
-  filter: drop-shadow(0 0 9px rgba(235, 85, 75, 0.42));
-}
-
-.gui-skin-btn--danger:active:not(:disabled),
-.gui-skin-btn--danger.is-pressed:not(:disabled),
-.btn-danger:not(#btnStartGame):active:not(:disabled),
-button.btn.btn-danger:not(#btnStartGame):active:not(:disabled),
-.ui-button--danger:active:not(:disabled),
-.btn-inv-discard:active:not(:disabled),
-#btnExitToRecruit:active:not(:disabled),
-#btnLobbyExitRoom:active:not(:disabled),
-#viewLobby #btnLobbyExitRoom:active:not(:disabled),
-#btnConfirmRetreat:active:not(:disabled),
-#btnConfirmDiscard:active:not(:disabled),
-#btnLeaveParty:active:not(:disabled),
-#btnEndBattle:active:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-danger-pressed) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  transform: translateY(1px) !important;
-}
-
-.gui-skin-btn--danger:disabled,
-.btn-danger:not(#btnStartGame):disabled,
-button.btn.btn-danger:not(#btnStartGame):disabled,
-.ui-button--danger:disabled,
-#btnExitToRecruit:disabled,
-#btnLobbyExitRoom:disabled,
-#viewLobby #btnLobbyExitRoom:disabled {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-danger-disabled) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  opacity: 1 !important;
-}
-
-/* Variant 4: Slate / Secondary */
-.gui-skin-btn--slate,
-.btn-secondary,
-button.btn.btn-secondary,
-.ui-button--secondary,
-button.ui-button.ui-button--secondary,
-.btn-ghost,
-.ui-button--ghost,
-.btn-shop-leave,
-.btn-rand-leave,
-#btnCancelProfileModal,
-#btnCloseDirectConnectModal,
-#btnArchiveBackToMenu,
-#btnBackToLobbyMenu,
-#btnBackFromAdventures {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-slate-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #e6dac3 !important;
-  border: none !important;
-}
-
-.gui-skin-btn--slate:hover:not(:disabled),
-.btn-secondary:hover:not(:disabled),
-button.btn.btn-secondary:hover:not(:disabled),
-.ui-button--secondary:hover:not(:disabled),
-button.ui-button.ui-button--secondary:hover:not(:disabled),
-.btn-ghost:hover:not(:disabled),
-.ui-button--ghost:hover:not(:disabled),
-.btn-shop-leave:hover:not(:disabled),
-.btn-rand-leave:hover:not(:disabled),
-#btnCancelProfileModal:hover:not(:disabled),
-#btnCloseDirectConnectModal:hover:not(:disabled),
-#btnArchiveBackToMenu:hover:not(:disabled),
-#btnBackToLobbyMenu:hover:not(:disabled),
-#btnBackFromAdventures:hover:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-slate-hover) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff6e0 !important;
-  border: none !important;
-}
-
-.gui-skin-btn--slate:active:not(:disabled),
-.gui-skin-btn--slate.is-pressed:not(:disabled),
-.btn-secondary:active:not(:disabled),
-button.btn.btn-secondary:active:not(:disabled),
-.ui-button--secondary:active:not(:disabled),
-button.ui-button.ui-button--secondary:active:not(:disabled),
-.btn-ghost:active:not(:disabled),
-.ui-button--ghost:active:not(:disabled),
-.btn-shop-leave:active:not(:disabled),
-.btn-rand-leave:active:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-slate-pressed) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  transform: translateY(1px) !important;
-}
-
-.gui-skin-btn--slate:disabled,
-.btn-secondary:disabled,
-button.btn.btn-secondary:disabled,
-.ui-button--secondary:disabled,
-button.ui-button.ui-button--secondary:disabled,
-.btn-shop-leave:disabled,
-.btn-rand-leave:disabled {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-btn-slate-disabled) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  opacity: 1 !important;
-}
-
-/* Ornate Close (X) Buttons on Modals & Tooltips */
+/* Modal Close Buttons (Square Precision Brass Icon Button) */
 .modal-close-btn,
 .btn-close-modal,
-.inventory-modal-card .modal-close-btn,
-.btn-tooltip-close {
-  width: 36px !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-close-normal) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  border: none !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
+.btn-circle-close {
+  background: linear-gradient(180deg, rgba(32, 39, 52, 0.94) 0%, rgba(16, 20, 29, 0.98) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(32, 39, 52, 0.94) 0%, rgba(16, 20, 29, 0.98) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.5) !important;
+  border-radius: 3px !important;
+  color: var(--gui-ivory) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.16) !important;
 }
 .modal-close-btn:hover,
 .btn-close-modal:hover,
-.inventory-modal-card .modal-close-btn:hover,
-.btn-tooltip-close:hover {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-close-hover) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  border: none !important;
+.btn-circle-close:hover {
+  border-color: var(--gui-brass-bright) !important;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, rgba(58, 44, 24, 0.96) 0%, rgba(30, 23, 14, 0.98) 100%) !important;
+  box-shadow: 0 0 12px rgba(214, 173, 96, 0.34) !important;
 }
-.modal-close-btn:active,
-.btn-close-modal:active,
-.inventory-modal-card .modal-close-btn:active,
-.btn-tooltip-close:active {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-close-pressed) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  transform: translateY(1px) !important;
-}
-.modal-close-btn svg,
-.btn-close-modal svg,
-.inventory-modal-card .modal-close-btn svg {
-  opacity: 1 !important;
-  color: #f6e7c8 !important;
-  width: 16px !important;
-  height: 16px !important;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)) !important;
-}
-
-/* Forced state preview classes for verification matrix */
-.gui-skin-btn.force-hover { background-image: var(--gui-btn-azure-hover) !important; }
-.gui-skin-btn.force-pressed { background-image: var(--gui-btn-azure-pressed) !important; transform: translateY(1px) !important; }
-.gui-skin-btn.force-disabled { background-image: var(--gui-btn-azure-disabled) !important; color: rgba(185, 190, 200, 0.58) !important; }
-
-.gui-skin-btn--gold.force-hover { background-image: var(--gui-btn-gold-hover) !important; }
-.gui-skin-btn--gold.force-pressed { background-image: var(--gui-btn-gold-pressed) !important; transform: translateY(1px) !important; }
-.gui-skin-btn--gold.force-disabled { background-image: var(--gui-btn-gold-disabled) !important; color: rgba(185, 190, 200, 0.58) !important; }
-
-.gui-skin-btn--danger.force-hover { background-image: var(--gui-btn-danger-hover) !important; }
-.gui-skin-btn--danger.force-pressed { background-image: var(--gui-btn-danger-pressed) !important; transform: translateY(1px) !important; }
-.gui-skin-btn--danger.force-disabled { background-image: var(--gui-btn-danger-disabled) !important; color: rgba(185, 190, 200, 0.58) !important; }
-
-.gui-skin-btn--slate.force-hover { background-image: var(--gui-btn-slate-hover) !important; }
-.gui-skin-btn--slate.force-pressed { background-image: var(--gui-btn-slate-pressed) !important; transform: translateY(1px) !important; }
-.gui-skin-btn--slate.force-disabled { background-image: var(--gui-btn-slate-disabled) !important; color: rgba(185, 190, 200, 0.58) !important; }
 
 /* ==========================================================================
-   3. Inputs, Search Boxes, Tabs, Checkboxes, Radios & Toggles
+   3. Inputs, Selects, Tabs & Toggle Switches (Zero-Stretch)
    ========================================================================== */
 .recruit-input-row {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-}
-.recruit-input-row:focus-within {
-  border: none !important;
-  box-shadow: none !important;
 }
 
 input[type="text"],
@@ -933,20 +902,17 @@ input[type="password"],
 #identityPassword,
 #identityCurrentPassword,
 #identityRecoveryCode {
-  min-height: 46px !important;
-  padding: 10px 28px 10px 36px !important;
-  border: none !important;
-  border-radius: 6px !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-input-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #f5ead5 !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  border: 1px solid rgba(203, 185, 138, 0.42) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, rgba(10, 13, 19, 0.96) 0%, rgba(16, 20, 29, 0.96) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(10, 13, 19, 0.96) 0%, rgba(16, 20, 29, 0.96) 100%) !important;
+  color: var(--gui-ivory) !important;
   font-size: 0.96rem !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.62) !important;
   outline: none !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease !important;
 }
 
 input[type="text"]:focus,
@@ -964,280 +930,248 @@ input[type="password"]:focus,
 #inputRoomCode:focus,
 #profileNewNameInput:focus,
 #identityUsername:focus,
-#identityPassword:focus {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-input-focus) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff9ec !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 0 8px rgba(235, 184, 82, 0.28));
+#identityPassword:focus,
+#identityCurrentPassword:focus,
+#identityRecoveryCode:focus {
+  border-color: var(--gui-brass-bright) !important;
+  color: #fffdf6 !important;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.6),
+    0 0 0 2px rgba(242, 215, 158, 0.22) !important;
 }
 
-input[type="text"]::placeholder,
-input[type="search"]::placeholder,
-.recruit-name-input::placeholder,
-.modal-input::placeholder,
+input::placeholder,
 .gui-skin-input::placeholder {
-  color: rgba(214, 200, 174, 0.56) !important;
-}
-
-.gui-skin-search {
-  padding-right: 48px !important;
-  background-image: var(--gui-input-search) !important;
+  color: rgba(200, 189, 167, 0.52) !important;
 }
 
 .gui-skin-select,
 select.ui-select,
 .adventure-leadership select {
-  min-height: 44px;
-  padding: 8px 46px 8px 18px !important;
-  border: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-select-normal) !important;
-  background-size: 100% 100% !important;
+  min-height: 40px;
+  padding: 8px 36px 8px 14px !important;
+  border: 1px solid rgba(203, 185, 138, 0.45) !important;
+  border-radius: 3px !important;
+  background-color: #111620 !important;
+  background-image:
+    var(--gui-select-chevron),
+    linear-gradient(180deg, rgba(24, 30, 42, 0.95) 0%, rgba(13, 17, 25, 0.98) 100%) !important;
+  background-position: right 10px center, 0 0 !important;
+  background-size: 16px 16px, 100% 100% !important;
   background-repeat: no-repeat !important;
-  color: #f3e5ca !important;
+  color: var(--gui-ivory) !important;
   appearance: none;
   cursor: pointer;
 }
 .gui-skin-select:hover,
-select.ui-select:hover {
-  background-image: var(--gui-select-hover) !important;
+select.ui-select:hover,
+.adventure-leadership select:hover {
+  border-color: var(--gui-brass-bright) !important;
+}
+.gui-skin-select:focus-visible,
+select.ui-select:focus-visible {
+  outline: 2px solid var(--gui-brass-bright) !important;
+  outline-offset: 2px !important;
 }
 
+/* Engraved Brass Tabs */
 .gui-skin-tab,
 .avatar-tab,
-.shop-tab-btn {
+.shop-tab-btn,
+#viewLobby .role-skill-tabs button {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   min-height: 38px !important;
-  padding: 6px 22px !important;
-  border: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-tab-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #d8c8ad !important;
+  padding: 7px 16px !important;
+  border: 1px solid rgba(203, 185, 138, 0.28) !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.86) 0%, rgba(14, 18, 27, 0.92) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(24, 30, 42, 0.86) 0%, rgba(14, 18, 27, 0.92) 100%) !important;
+  color: #cbbda3 !important;
   font-weight: 700 !important;
   cursor: pointer !important;
   box-shadow: none !important;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease !important;
+}
+.gui-skin-tab:hover,
+.avatar-tab:hover,
+.shop-tab-btn:hover,
+#viewLobby .role-skill-tabs button:hover:not(:disabled) {
+  border-color: rgba(214, 173, 96, 0.56) !important;
+  color: #fff6e0 !important;
 }
 .gui-skin-tab.is-active,
-.gui-skin-tab:hover,
 .avatar-tab.active,
-.avatar-tab:hover,
 .shop-tab-btn.active,
-.shop-tab-btn:hover {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-tab-active) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff5dc !important;
-  border: none !important;
-  box-shadow: none !important;
+#viewLobby .role-skill-tabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(78, 59, 28, 0.72) 0%, rgba(34, 27, 17, 0.92) 100%) !important;
+  border-color: rgba(214, 173, 96, 0.72) !important;
+  border-bottom-color: var(--gui-brass-bright) !important;
+  color: #fff8e6 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22), 0 0 12px rgba(214, 173, 96, 0.18) !important;
+}
+
+/* Precision Brass Pill Toggle Switch */
+#viewLobby .role-switch-track {
+  position: relative !important;
+  display: inline-block !important;
+  width: 46px !important;
+  height: 24px !important;
+  border: 1px solid rgba(214, 173, 96, 0.55) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #0d1119, #19202e) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75) !important;
+  transition: border-color 160ms ease, background 160ms ease !important;
+}
+#viewLobby .role-switch-track::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #f2d79e, #a58040) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 160ms ease !important;
+}
+#viewLobby .role-copy-toggle input:checked + .role-switch-track {
+  background: linear-gradient(180deg, #4b391a, #2c2110) !important;
+  border-color: var(--gui-brass-bright) !important;
+  scale: none !important;
+}
+#viewLobby .role-copy-toggle input:checked + .role-switch-track::before {
+  transform: translateX(22px) !important;
 }
 
 /* ==========================================================================
-   4. Lobby (#viewLobby) Character Stage, Radar, Tabs, Skill Detail & Roster
+   4. Lobby (#viewLobby) Roster, Hero Portrait, Radar & Skill Detail
    ========================================================================== */
-.lobby-character-stage-frame {
-  background-image: url('/assets/ui/gui-skin/lobby/lobby-stage-archway.png');
-  background-size: contain;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-}
-
-.lobby-attributes-skin {
-  background-image: url('/assets/ui/gui-skin/lobby/lobby-attributes-panel.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-
-/* Left Team Member List Cards */
 #viewLobby .member-item {
-  background: linear-gradient(180deg, rgba(28, 35, 48, 0.94) 0%, rgba(14, 18, 26, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.45) !important;
-  border-radius: 4px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.14), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.92) 0%, rgba(13, 17, 25, 0.96) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.36) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.1), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
 }
 #viewLobby .member-item.is-me {
-  border-color: rgba(238, 194, 104, 0.82) !important;
-  box-shadow: inset 0 0 14px rgba(214, 173, 96, 0.18), 0 4px 12px rgba(0, 0, 0, 0.55) !important;
-}
-#viewLobby .member-avatar-box,
-#viewLobby .member-role-avatar {
-  background: #121722 !important;
-  border: 4px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 10px !important;
-  padding: 2px !important;
-}
-#viewLobby .member-role-tag,
-#viewLobby .member-tag-badge {
-  background: rgba(18, 22, 31, 0.9) !important;
-  border: 1px solid rgba(214, 173, 96, 0.4) !important;
-  color: #ebd6ab !important;
-}
-#viewLobby .member-tag-badge.is-primary {
-  background: rgba(185, 138, 56, 0.24) !important;
-  border-color: #e6bc6a !important;
-  color: #ffe9b5 !important;
+  border-color: rgba(242, 215, 158, 0.82) !important;
+  box-shadow: inset 0 0 16px rgba(214, 173, 96, 0.14), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* Hero Portrait & Attribute Radar Panel */
+#viewLobby .member-avatar-box,
+#viewLobby .member-role-avatar {
+  background: #10141e !important;
+  border: 1px solid rgba(214, 173, 96, 0.58) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  padding: 2px !important;
+  box-shadow: inset 0 0 0 1px #090c12 !important;
+}
+
+#viewLobby .member-role-tag,
+#viewLobby .member-tag-badge,
+#viewLobby .role-profile-tags span {
+  background: rgba(16, 21, 31, 0.92) !important;
+  border: 1px solid rgba(214, 173, 96, 0.36) !important;
+  color: #ebd6ab !important;
+}
+#viewLobby .member-tag-badge.is-primary,
+#viewLobby .role-profile-tags .is-primary {
+  background: rgba(185, 138, 56, 0.22) !important;
+  border-color: var(--gui-brass-bright) !important;
+  color: #ffefca !important;
+}
+
 #viewLobby .role-hero-portrait {
   position: relative;
-  background: #121722 !important;
-  border: 8px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 18px !important;
-  padding: 0px !important;
+  background: #0e131c !important;
+  border: 1px solid rgba(214, 173, 96, 0.72) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
+  padding: 4px !important;
+  box-shadow:
+    inset 0 0 0 2px #090c12,
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    0 0 18px rgba(214, 173, 96, 0.14) !important;
 }
 #viewLobby .role-hero-portrait::before {
   display: none !important;
 }
 
-#viewLobby .role-profile-tags span {
-  background: rgba(20, 25, 35, 0.92) !important;
-  border: 1px solid rgba(214, 173, 96, 0.42) !important;
-  color: #ebd8b2 !important;
-}
-#viewLobby .role-profile-tags .is-primary {
-  background: rgba(185, 138, 56, 0.24) !important;
-  border-color: #e6bc6a !important;
-  color: #ffe9b5 !important;
-}
-
-#viewLobby .role-radar {
-  background: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 15, 22, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.44) !important;
+#viewLobby .role-radar,
+#viewLobby .role-description,
+#lobbyRoleDescription {
+  background: linear-gradient(180deg, rgba(16, 21, 31, 0.94) 0%, rgba(10, 14, 21, 0.98) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(16, 21, 31, 0.94) 0%, rgba(10, 14, 21, 0.98) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.38) !important;
   border-image: none !important;
-  border-radius: 6px !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 190, 0.1) !important;
+}
+#viewLobby .role-radar {
   padding: 10px 12px !important;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 180, 0.12) !important;
+}
+#viewLobby .role-description,
+#lobbyRoleDescription {
+  padding: 14px 18px !important;
 }
 #viewLobby .radar-outer {
-  stroke: rgba(214, 173, 96, 0.55) !important;
-  fill: rgba(20, 26, 36, 0.65) !important;
+  stroke: rgba(214, 173, 96, 0.58) !important;
+  fill: rgba(18, 24, 34, 0.72) !important;
 }
 #viewLobby .radar-ring,
 #viewLobby .radar-axis {
-  stroke: rgba(214, 173, 96, 0.32) !important;
+  stroke: rgba(214, 173, 96, 0.28) !important;
 }
 #viewLobby .radar-shape {
-  fill: rgba(226, 176, 82, 0.3) !important;
-  stroke: #f0c36d !important;
+  fill: rgba(214, 173, 96, 0.28) !important;
+  stroke: #f2d79e !important;
 }
 #viewLobby .radar-vertices circle {
-  fill: #ffe29e !important;
+  fill: #ffe8ad !important;
 }
 
-/* Role Skill Tabs (Normal & Selected) */
-#viewLobby .role-skill-tabs button {
-  min-height: 38px !important;
-  padding: 6px 20px !important;
-  border: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-tab-normal) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #dfd0b6 !important;
-  box-shadow: none !important;
-}
-
-#viewLobby .role-skill-tabs button[aria-selected="true"],
-#viewLobby .role-skill-tabs button:hover:not(:disabled) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--gui-tab-active) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  color: #fff6df !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
-#viewLobby .role-switch-track {
-  width: 52px !important;
-  height: 24px !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: url('/assets/ui/gui-skin/inputs/toggle-off-normal.png') center / contain no-repeat !important;
-}
-#viewLobby .role-switch-track::before {
-  display: none !important;
-}
-#viewLobby .role-copy-toggle input:checked + .role-switch-track {
-  background: url('/assets/ui/gui-skin/inputs/toggle-on-gold.png') center / contain no-repeat !important;
-  scale: -1 1;
-}
-
-/* Role Skill Detail Panel (#lobbyRoleDescription) */
-#viewLobby .role-description,
-#lobbyRoleDescription {
-  background: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 15, 22, 0.98) 100%) !important;
-  background-image: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 15, 22, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.44) !important;
-  border-image: none !important;
-  border-radius: 6px !important;
-  padding: 14px 18px !important;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 180, 0.12) !important;
-}
-
-/* Bottom 13-Class Roster Cards (.role-portrait-choice) */
 #viewLobby .role-portrait-choice {
-  background: #121722 !important;
-  border: 6px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 14px !important;
+  background: #10141e !important;
+  border: 1px solid rgba(203, 185, 138, 0.38) !important;
+  border-image: none !important;
   padding: 2px !important;
-  border-radius: 4px !important;
+  border-radius: 3px !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease, filter 140ms ease !important;
 }
 #viewLobby .role-portrait-choice:hover {
-  filter: brightness(1.14) drop-shadow(0 0 6px rgba(235, 184, 82, 0.45)) !important;
+  border-color: rgba(235, 194, 108, 0.8) !important;
+  filter: brightness(1.1) !important;
 }
 #viewLobby .role-portrait-choice.active,
 #viewLobby .role-portrait-choice[aria-pressed="true"] {
-  box-shadow: none !important;
-  filter: brightness(1.16) drop-shadow(0 0 10px rgba(255, 200, 88, 0.78)) !important;
+  border-color: var(--gui-brass-bright) !important;
+  box-shadow: 0 0 0 1px var(--gui-brass-bright), 0 0 16px rgba(242, 215, 158, 0.42) !important;
+  filter: brightness(1.12) !important;
 }
 #viewLobby .role-portrait-choice.active::after {
   display: none !important;
 }
 
 /* ==========================================================================
-   5. Backpack / Inventory (#inventoryModal), Shop & Forging Hex Slots & Panels
+   5. Inventory (#inventoryModal), Shop & Forging — Bespoke Obsidian Hex Slots
    ========================================================================== */
-/* Replace legacy blue SVG polygons inside .hex-slot with temp/奇幻六角欄位介面素材表.png frames */
 .hex-slot .hex-bg-svg {
   opacity: 0;
   display: none;
 }
 
-/* Contexts may set geometry and background-color, but must preserve this image sizing. */
 .hex-slot {
   box-shadow: none;
   background-color: transparent;
   background-image: var(--gui-slot-normal);
-  background-size: 100% 100%;
+  background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+  transition: filter 140ms ease;
 }
 
 .hex-slot.has-item {
@@ -1246,7 +1180,7 @@ select.ui-select:hover {
 
 #equippedSlotsGrid .hex-slot,
 .hex-slot[data-area="EQUIP"] {
-  background-image: var(--gui-slot-ornate-ring);
+  background-image: var(--gui-slot-normal);
 }
 
 #equippedSlotsGrid .hex-slot.has-item,
@@ -1256,35 +1190,25 @@ select.ui-select:hover {
 
 .hex-slot:where(:not(.is-dragging)):hover {
   background-image: var(--gui-slot-hover);
-  filter: brightness(1.08) drop-shadow(0 0 6px rgba(235, 184, 82, 0.38));
+  filter: drop-shadow(0 0 8px rgba(242, 215, 158, 0.42));
 }
 
 .hex-slot.selected-slot,
 .hex-slot.selected,
-.hex-slot.is-reforge-selected {
-  background-image: var(--gui-slot-selected);
-  filter: drop-shadow(0 0 8px rgba(255, 200, 92, 0.55));
-}
-
+.hex-slot.is-reforge-selected,
 .hex-slot.drag-over {
   background-image: var(--gui-slot-selected);
-  filter: drop-shadow(0 0 5px rgba(214, 173, 96, 0.45));
+  filter: drop-shadow(0 0 10px rgba(242, 215, 158, 0.58));
 }
 
-.hex-slot.merchant-empty-slot {
-  background-image: var(--gui-slot-disabled);
-  filter: brightness(0.66) saturate(0.45);
-  opacity: 0.76;
-}
-
+.hex-slot.merchant-empty-slot,
 .hex-slot.is-sold-out {
   background-image: var(--gui-slot-disabled);
-  filter: brightness(0.55) saturate(0.35);
   opacity: 0.72;
 }
 
 .slot-index-badge {
-  color: rgba(218, 186, 124, 0.72) !important;
+  color: rgba(218, 186, 124, 0.78) !important;
 }
 
 .equip-watermark {
@@ -1297,73 +1221,35 @@ select.ui-select:hover {
   color: #d8c298 !important;
 }
 
-/* Inventory & Shop Sub-Containers */
 .inventory-modal-card .modal-header,
 .shop-header-row {
-  border-bottom: 1px solid rgba(214, 173, 96, 0.35) !important;
+  border-bottom: 1px solid rgba(214, 173, 96, 0.34) !important;
 }
 
+/* Zero-stretch Forged Brass Gold Counter Plaque */
 .inventory-gold-badge,
 .shop-gold-badge {
-  background: var(--gui-plaque-brass) center / 100% 100% no-repeat !important;
-  border: none !important;
-  color: #fffaea !important;
-  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5) !important;
-  padding: 12px 36px !important;
-  font-weight: 900 !important;
-  gap: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: linear-gradient(180deg, rgba(58, 45, 22, 0.92) 0%, rgba(28, 22, 13, 0.96) 100%) !important;
+  border: 1px solid rgba(235, 194, 108, 0.72) !important;
+  border-radius: 3px !important;
+  color: #ffefc4 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  padding: 7px 16px !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 198, 0.26), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
 }
 
-.inv-player-stats-bar {
-  background: linear-gradient(180deg, rgba(22, 28, 39, 0.94), rgba(12, 16, 24, 0.98)) !important;
-  border: 1px solid rgba(214, 173, 96, 0.44) !important;
-  border-radius: 4px !important;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65) !important;
-}
-
-.inv-stat-pill {
-  border-right: 1px solid rgba(214, 173, 96, 0.25) !important;
-}
-.inv-stat-label {
-  color: #cbb68e !important;
-}
-
+.inv-player-stats-bar,
 .squad-backpack-section,
 .equipment-section,
 .personal-backpack-section,
 .shop-squad-col,
 .shop-goods-col,
 .reforge-inventory-col,
-.reforge-anvil-col {
-  background: linear-gradient(180deg, rgba(19, 24, 34, 0.92) 0%, rgba(11, 14, 21, 0.96) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.4) !important;
-  border-radius: 6px !important;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.72) !important;
-}
-
-.inv-capacity-badge {
-  background: rgba(20, 25, 36, 0.92) !important;
-  border: 1px solid rgba(214, 173, 96, 0.45) !important;
-  color: #f0cf88 !important;
-}
-
-.inv-discard-dropzone,
-.shop-sell-dropzone {
-  background: linear-gradient(180deg, rgba(46, 24, 28, 0.78), rgba(28, 14, 17, 0.9)) !important;
-  border: 1px dashed rgba(224, 132, 118, 0.58) !important;
-  border-radius: 4px !important;
-  color: #f4cfc8 !important;
-}
-.inv-discard-dropzone:hover,
-.inv-discard-dropzone.drag-over,
-.shop-sell-dropzone:hover,
-.shop-sell-dropzone.drag-over {
-  background: linear-gradient(180deg, rgba(72, 32, 38, 0.9), rgba(44, 18, 22, 0.95)) !important;
-  border-color: #f59384 !important;
-  color: #ffffff !important;
-}
-
-/* Detail & Inspector Panels (背包詳情面板 / 交易詳情 / 角色與僕從詳情) */
+.reforge-anvil-col,
 .inv-inspector-card,
 #invInspectorPanel,
 .shop-trade-inspector,
@@ -1376,51 +1262,69 @@ select.ui-select:hover {
 .abyss-dialogue-text-box,
 #roleDetailBody,
 #minionDetailList {
-  background: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 15, 22, 0.98) 100%) !important;
-  background-image: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 15, 22, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.44) !important;
+  background: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 14, 21, 0.98) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(18, 23, 33, 0.94) 0%, rgba(11, 14, 21, 0.98) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.36) !important;
   border-image: none !important;
-  border-radius: 6px !important;
-  padding: 14px 16px !important;
-  color: #f2e5cb !important;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 180, 0.12) !important;
+  border-radius: 3px !important;
+  color: var(--gui-ivory) !important;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 190, 0.08) !important;
 }
 
+.inv-stat-pill {
+  border-right: 1px solid rgba(214, 173, 96, 0.24) !important;
+}
+.inv-stat-label {
+  color: #cbb68e !important;
+}
+.inv-capacity-badge {
+  background: rgba(18, 23, 33, 0.94) !important;
+  border: 1px solid rgba(214, 173, 96, 0.42) !important;
+  color: #f0cf88 !important;
+}
 .inv-inspector-empty {
   color: #bfae8e !important;
 }
 
-/* Crafting Accordion Toggle Bar (#btnToggleCraftingPanel) */
+.inv-discard-dropzone,
+.shop-sell-dropzone {
+  background: linear-gradient(180deg, rgba(46, 22, 26, 0.78), rgba(26, 13, 16, 0.9)) !important;
+  border: 1px dashed rgba(212, 107, 107, 0.58) !important;
+  border-radius: 3px !important;
+  color: #f4cfc8 !important;
+}
+.inv-discard-dropzone:hover,
+.inv-discard-dropzone.drag-over,
+.shop-sell-dropzone:hover,
+.shop-sell-dropzone.drag-over {
+  background: linear-gradient(180deg, rgba(76, 30, 36, 0.92), rgba(44, 17, 21, 0.96)) !important;
+  border-color: #f59384 !important;
+  color: #ffffff !important;
+}
+
 #btnToggleCraftingPanel,
 .btn-toggle-crafting {
   width: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  min-height: 40px !important;
+  min-height: 42px !important;
   padding: 10px 16px !important;
-  background: linear-gradient(180deg, rgba(26, 34, 48, 0.96) 0%, rgba(14, 19, 28, 0.98) 100%) !important;
-  background-image: linear-gradient(180deg, rgba(26, 34, 48, 0.96) 0%, rgba(14, 19, 28, 0.98) 100%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.52) !important;
-  border-image: none !important;
-  border-radius: 6px !important;
-  color: #f6e7c8 !important;
-  font-family: var(--font-display, 'Cinzel', 'Noto Serif TC', serif) !important;
-  font-weight: 800 !important;
-  font-size: 13px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.16), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  background: linear-gradient(180deg, rgba(28, 35, 48, 0.95) 0%, rgba(14, 18, 27, 0.98) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.48) !important;
+  border-radius: 3px !important;
+  color: var(--gui-ivory) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
   cursor: pointer !important;
-  transition: border-color 0.15s ease, filter 0.15s ease !important;
 }
 #btnToggleCraftingPanel:hover,
 .btn-toggle-crafting:hover {
-  border-color: #f0c36d !important;
-  color: #fff8e6 !important;
-  filter: brightness(1.08) !important;
+  border-color: var(--gui-brass-bright) !important;
+  color: #ffffff !important;
 }
 
-/* Mouse-Hover Info Cards (.floating-item-tooltip / .floating-status-tooltip / .battle-skill-tooltip)
-   Uses the Small-Size Popup (小尺寸弹窗 .gui-nineslice-box--sm) from the GUI Skin Showcase */
+/* Crisp Compact Floating Tooltips (Zero Stretch, Auto Height) */
 .floating-item-tooltip,
 .floating-status-tooltip,
 .battle-skill-tooltip,
@@ -1428,28 +1332,38 @@ select.ui-select:hover {
 #floatingEnemyTooltip,
 #battleSkillTooltip {
   position: fixed !important;
-  width: min(320px, calc(100vw - 36px)) !important;
-  min-height: 150px !important;
-  max-height: none !important;
-  overflow: visible !important;
+  width: min(320px, calc(100vw - 28px)) !important;
+  min-height: 0 !important;
   box-sizing: border-box !important;
   padding: 14px 16px !important;
-  background-color: #161c26 !important;
+  background-color: #0e131d !important;
   background-image:
-    radial-gradient(circle at 50% 32%, rgba(94, 78, 48, 0.20), rgba(14, 18, 26, 0.94) 78%),
-    var(--gui-panel-9slice) !important;
-  background-size: 100% 100%, 100% 100% !important;
+    var(--gui-tick-tl),
+    var(--gui-tick-tr),
+    var(--gui-tick-bl),
+    var(--gui-tick-br),
+    linear-gradient(180deg, rgba(22, 28, 40, 0.97) 0%, rgba(11, 14, 21, 0.99) 100%) !important;
+  background-position:
+    5px 5px,
+    calc(100% - 5px) 5px,
+    5px calc(100% - 5px),
+    calc(100% - 5px) calc(100% - 5px),
+    0 0 !important;
+  background-size:
+    10px 10px,
+    10px 10px,
+    10px 10px,
+    10px 10px,
+    100% 100% !important;
   background-repeat: no-repeat !important;
-  border: 22px solid transparent !important;
-  border-image-source: var(--gui-panel-9slice) !important;
-  border-image-slice: 156 156 156 156 fill !important;
-  border-image-width: 26px 26px 26px 26px !important;
-  border-image-outset: 0 !important;
-  border-image-repeat: stretch !important;
-  border-radius: 0 !important;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78) !important;
-  color: #efe4cf !important;
-  backdrop-filter: none !important;
+  border: 1px solid rgba(214, 173, 96, 0.62) !important;
+  border-image: none !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 204, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.82) !important;
+  color: var(--gui-ivory) !important;
+  backdrop-filter: blur(6px) !important;
 }
 
 .floating-item-tooltip::before,
@@ -1457,138 +1371,58 @@ select.ui-select:hover {
 .battle-skill-tooltip::before,
 #floatingItemTooltip::before,
 #floatingEnemyTooltip::before,
-#battleSkillTooltip::before {
-  content: '' !important;
-  position: absolute !important;
-  top: -26px !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: translateX(-50%) !important;
-  width: 82px !important;
-  height: 30px !important;
-  background-image: var(--gui-panel-gem-top) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center top !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-}
-
+#battleSkillTooltip::before,
 .floating-item-tooltip::after,
 .floating-status-tooltip::after,
 .battle-skill-tooltip::after,
 #floatingItemTooltip::after,
 #floatingEnemyTooltip::after,
 #battleSkillTooltip::after {
-  content: '' !important;
-  position: absolute !important;
-  bottom: -26px !important;
-  left: 50% !important;
-  right: auto !important;
-  top: auto !important;
-  transform: translateX(-50%) !important;
-  width: 82px !important;
-  height: 30px !important;
-  background-image: var(--gui-panel-gem-bottom) !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center bottom !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-}
-
-.floating-item-tooltip .gui-skin-panel-rail-gems::before,
-.floating-status-tooltip .gui-skin-panel-rail-gems::before,
-.battle-skill-tooltip .gui-skin-panel-rail-gems::before {
-  left: -26px !important;
-  width: 30px !important;
-  height: 56px !important;
-}
-
-.floating-item-tooltip .gui-skin-panel-rail-gems::after,
-.floating-status-tooltip .gui-skin-panel-rail-gems::after,
-.battle-skill-tooltip .gui-skin-panel-rail-gems::after {
-  right: -26px !important;
-  width: 30px !important;
-  height: 56px !important;
-}
-
-.btn-tooltip-sell,
-.btn-tooltip-use,
-.btn-tooltip-discard {
-  min-height: 36px !important;
-  padding: 6px 16px !important;
-  border: none !important;
-  background-color: transparent !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  box-shadow: none !important;
-  font-family: var(--font-display, 'Cinzel', 'Noto Serif TC', serif) !important;
-  font-weight: 800 !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9) !important;
-}
-.btn-tooltip-sell {
-  background-image: var(--gui-btn-gold-normal) !important;
-  color: #fff6df !important;
-}
-.btn-tooltip-sell:hover {
-  background-image: var(--gui-btn-gold-hover) !important;
-}
-.btn-tooltip-use {
-  background-image: var(--gui-btn-azure-normal) !important;
-  color: #f7ebd2 !important;
-}
-.btn-tooltip-use:hover {
-  background-image: var(--gui-btn-azure-hover) !important;
-}
-.btn-tooltip-discard {
-  background-image: var(--gui-btn-danger-normal) !important;
-  color: #ffe8e5 !important;
-}
-.btn-tooltip-discard:hover {
-  background-image: var(--gui-btn-danger-hover) !important;
+  display: none !important;
 }
 
 /* ==========================================================================
-   6. Exploration Map (#viewRoute) Hex Tiles & Event Node Icons
+   6. Exploration Map (#viewRoute) — Bespoke Obsidian & Fine-Brass Hex Tiles
    ========================================================================== */
 .map-story .eyebrow {
-  color: #e2bd70 !important;
+  color: var(--gui-brass-core) !important;
 }
 .map-meta-row .soft-tag {
-  background: rgba(20, 26, 37, 0.92) !important;
-  border: 1px solid rgba(214, 173, 96, 0.45) !important;
+  background: rgba(18, 24, 35, 0.92) !important;
+  border: 1px solid rgba(214, 173, 96, 0.42) !important;
   color: #f0d7a2 !important;
 }
 .route-voter-pill.thinking {
-  background: rgba(18, 23, 33, 0.9) !important;
-  border: 1px solid rgba(214, 173, 96, 0.32) !important;
+  background: rgba(16, 21, 31, 0.9) !important;
+  border: 1px solid rgba(214, 173, 96, 0.3) !important;
   color: #c2b294 !important;
 }
 .route-voter-pill.voted {
-  background: rgba(46, 36, 18, 0.92) !important;
-  border: 1px solid #e6bc6a !important;
-  color: #ffeab8 !important;
+  background: rgba(54, 42, 20, 0.92) !important;
+  border: 1px solid var(--gui-brass-bright) !important;
+  color: #ffeec2 !important;
 }
 
 .abyss-map-canvas {
   display: flex !important;
   align-items: center !important;
-  background: radial-gradient(circle at 50% 50%, rgba(28, 36, 50, 0.76) 0%, rgba(10, 14, 21, 0.96) 85%) !important;
-  border: 1px solid rgba(214, 173, 96, 0.44) !important;
-  border-radius: 6px !important;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.8) !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(28, 38, 54, 0.62) 0%, rgba(9, 13, 20, 0.96) 84%),
+    var(--gui-obsidian-tile) !important;
+  background-size: 100% 100%, 256px 256px !important;
+  border: 1px solid rgba(214, 173, 96, 0.42) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.82) !important;
 }
 
 .hex-cell {
   clip-path: none !important;
   background-color: transparent !important;
   background-image: var(--gui-hex-stone) !important;
-  background-size: 100% 100% !important;
+  background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
+  transition: filter 160ms ease, opacity 160ms ease;
 }
 
 .hex-cell .hex-tile-svg {
@@ -1596,439 +1430,214 @@ select.ui-select:hover {
   display: none !important;
 }
 
-/* Unlocked / out-of-vision / fogged map hex tiles: only adjust brightness & saturation on map tile (no lock/wax seal) */
-.hex-cell.hex-in-vision:not(.hex-selectable):not(.hex-current):not(.hex-visited) {
-  background-image: var(--gui-hex-stone) !important;
-  filter: brightness(0.62) saturate(0.42) !important;
-  opacity: 0.9 !important;
-}
-
 .hex-cell.hex-out-of-vision,
 .hex-cell.hex-fog-gradient.hex-out-of-vision {
   background-image: var(--gui-hex-stone) !important;
-  filter: brightness(0.38) saturate(0.22) !important;
-  opacity: 0.78 !important;
+  filter: brightness(0.42) saturate(0.28) !important;
+  opacity: 0.72 !important;
 }
 
-.hex-cell.hex-in-vision,
+.hex-cell.hex-in-vision:not(.hex-selectable):not(.hex-current):not(.hex-visited):not(.hex-end-boss) {
+  background-image: var(--gui-hex-stone) !important;
+  filter: brightness(0.76) saturate(0.7) !important;
+  opacity: 0.94 !important;
+}
+
 .hex-cell.hex-visited {
   background-image: var(--gui-hex-stone) !important;
+  filter: brightness(0.95) !important;
 }
 
 .hex-cell.hex-selectable:not(:disabled) {
-  background-image: var(--gui-hex-terrain) !important;
-  filter: drop-shadow(0 0 6px rgba(235, 190, 92, 0.35)) !important;
+  background-image: var(--gui-hex-selectable) !important;
+  filter: drop-shadow(0 0 6px rgba(214, 173, 96, 0.36)) !important;
 }
 
 .hex-cell.hex-current,
 .hex-cell.hex-pending-select,
 .hex-cell.my-vote,
 .hex-cell.hex-selectable:not(:disabled):hover {
-  background-image: var(--gui-hex-selected) !important;
-  filter: drop-shadow(0 0 10px rgba(255, 206, 98, 0.65)) !important;
+  background-image: var(--gui-hex-current) !important;
+  filter: drop-shadow(0 0 10px rgba(242, 215, 158, 0.68)) !important;
 }
 
 .hex-cell.hex-in-vision.hex-end-boss {
-  background-image: var(--gui-hex-castle) !important;
+  background-image: var(--gui-hex-boss) !important;
+  filter: drop-shadow(0 0 10px rgba(212, 107, 107, 0.52)) !important;
 }
 
-/* Map Event Node 3D Fantasy Icons inside .hex-node-icon */
-.hex-node-icon:has(use[href="#icon-camp"]),
+/* Crisp Glowing Vector Map Node Icons centered on Dark Obsidian Hex Tiles */
+.hex-node-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50%;
+  background: rgba(11, 15, 23, 0.68) !important;
+  border: 1px solid rgba(214, 173, 96, 0.45);
+  color: var(--gui-brass-bright) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+.hex-node-icon svg {
+  opacity: 1 !important;
+  width: 16px !important;
+  height: 16px !important;
+  filter: drop-shadow(0 0 4px rgba(214, 173, 96, 0.45));
+}
+.hex-node-icon:has(use[href="#icon-death"]) {
+  border-color: rgba(212, 107, 107, 0.75);
+  color: #f49a9a !important;
+}
+.hex-node-icon:has(use[href="#icon-camp"]) {
+  border-color: rgba(73, 194, 193, 0.72);
+  color: #7ee3e2 !important;
+}
 .hex-node-icon:has(use[href="#icon-chest"]),
-.hex-node-icon:has(use[href="#icon-shop"]),
-.hex-node-icon:has(use[href="#icon-death"]),
-.hex-node-icon:has(use[href="#icon-scroll"]),
-.hex-node-icon:has(use[href="#icon-sword"]) {
-  width: 34px !important;
-  height: 34px !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+.hex-node-icon:has(use[href="#icon-shop"]) {
+  border-color: rgba(242, 215, 158, 0.78);
+  color: #ffe7a8 !important;
 }
-.hex-node-icon:has(use[href="#icon-camp"]) svg,
-.hex-node-icon:has(use[href="#icon-chest"]) svg,
-.hex-node-icon:has(use[href="#icon-shop"]) svg,
-.hex-node-icon:has(use[href="#icon-death"]) svg,
-.hex-node-icon:has(use[href="#icon-scroll"]) svg,
-.hex-node-icon:has(use[href="#icon-sword"]) svg {
-  opacity: 0 !important;
-}
-.hex-node-icon:has(use[href="#icon-camp"]) { background-image: var(--gui-node-camp) !important; }
-.hex-node-icon:has(use[href="#icon-chest"]) { background-image: var(--gui-node-chest) !important; }
-.hex-node-icon:has(use[href="#icon-shop"]) { background-image: var(--gui-node-shop) !important; }
-.hex-node-icon:has(use[href="#icon-death"]) { background-image: var(--gui-node-boss) !important; }
-.hex-node-icon:has(use[href="#icon-scroll"]) { background-image: var(--gui-node-event) !important; }
-.hex-node-icon:has(use[href="#icon-sword"]) { background-image: var(--gui-node-battle) !important; }
 
 /* ==========================================================================
-   7. Combat HUD Vital Bars & Skill Slots
+   7. Combat HUD Harmonization (Keep sleek Obsidian & Brass battle stage clean)
    ========================================================================== */
-.battle-vital-bar--hp .battle-vital-track {
-  background-image: url('/assets/ui/gui-skin/combat/hud-bar-track-empty-lg.png');
-  background-size: 100% 100%;
+#viewBattle .skill-btn {
+  background-color: rgba(14, 21, 31, 0.86) !important;
+  background-image: linear-gradient(90deg, rgba(20, 30, 44, 0.92) 0%, rgba(13, 19, 28, 0.78) 100%) !important;
+  border: 1px solid rgba(214, 173, 96, 0.34) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.08) !important;
 }
-.battle-vital-bar--mp .battle-vital-track {
-  background-image: url('/assets/ui/gui-skin/combat/hud-bar-track-empty-md.png');
-  background-size: 100% 100%;
+#viewBattle .skill-btn:hover:not(:disabled) {
+  border-color: rgba(242, 215, 158, 0.85) !important;
+  background-image: linear-gradient(90deg, rgba(38, 48, 66, 0.95) 0%, rgba(18, 25, 36, 0.88) 100%) !important;
 }
-
-.skill-btn,
-.combat-skill-slot {
-  background-image: url('/assets/ui/gui-skin/combat/hud-skill-slot-normal.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+#viewBattle .skill-btn.selected {
+  border-color: var(--gui-brass-bright) !important;
+  background-image: linear-gradient(90deg, rgba(112, 84, 42, 0.86) 0%, rgba(20, 27, 38, 0.92) 100%) !important;
+  box-shadow: inset 3px 0 0 var(--gui-brass-bright), 0 0 12px rgba(214, 173, 96, 0.22) !important;
 }
-.skill-btn:hover:not(:disabled),
-.combat-skill-slot.is-active {
-  background-image: url('/assets/ui/gui-skin/combat/hud-skill-slot-active.png');
+#viewBattle .skill-btn:focus-visible {
+  outline: 2px solid var(--gui-brass-bright) !important;
+  outline-offset: 2px !important;
 }
-.skill-btn:active:not(:disabled),
-.combat-skill-slot.is-cooldown {
-  background-image: url('/assets/ui/gui-skin/combat/hud-skill-slot-cooldown.png');
-}
-.skill-btn:disabled,
-.combat-skill-slot.is-disabled {
-  background-image: url('/assets/ui/gui-skin/combat/hud-skill-slot-disabled.png');
+#viewBattle .skill-btn:disabled {
+  background-image: linear-gradient(90deg, rgba(18, 22, 29, 0.72) 0%, rgba(12, 15, 20, 0.65) 100%) !important;
+  border-color: rgba(120, 128, 140, 0.22) !important;
+  opacity: 0.56 !important;
 }
 
 /* ==========================================================================
-   8. Comprehensive Interactive GUI Skin Verification & Showcase View
-   (?guiSkinPreview=1 or toggle button)
+   8. Interactive GUI Skin v2 Verification Showcase (?guiSkinPreview=1)
    ========================================================================== */
 .gui-skin-preview-fab {
-  display: none;
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 9998;
-  min-height: 40px;
-  padding: 8px 18px !important;
-  font-size: 0.82rem;
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  z-index: 9998 !important;
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
 }
 
 .gui-skin-showcase-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10000;
-  background: radial-gradient(circle at 50% 15%, #1c2432 0%, #0b0e14 100%);
-  color: #f2e5cc;
+  z-index: 9999;
   overflow-y: auto;
-  overflow-x: hidden;
-  padding: 28px 24px 64px 24px;
-  font-family: var(--font-body, 'Noto Sans SC', system-ui, sans-serif);
+  background: radial-gradient(circle at 50% 0%, rgba(28, 36, 50, 0.94), rgba(9, 12, 18, 0.98));
+  padding: 28px 20px 64px;
+  color: var(--gui-ivory);
 }
-
 .gui-skin-showcase-overlay[hidden] {
   display: none !important;
 }
 
 .gui-showcase-container {
-  max-width: 1480px;
+  max-width: 1120px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  gap: 24px;
 }
 
 .gui-showcase-header {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 28px 110px 32px 110px;
-  background: var(--gui-banner-parchment) center / 100% 100% no-repeat;
-  min-height: 128px;
-  color: #2b1d10;
-  box-sizing: border-box;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(214, 173, 96, 0.38);
 }
 
 .gui-showcase-header h1 {
-  margin: 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.65rem);
-  color: #26170a;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  margin: 0 0 6px;
+  font-family: var(--font-display, 'Cinzel', 'Noto Serif TC', serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  color: var(--gui-brass-bright);
 }
 
 .gui-showcase-header p {
-  margin: 4px 0 0 0;
-  font-size: 0.88rem;
-  color: #4a3319;
-  font-weight: 600;
+  margin: 0;
+  font-size: 13px;
+  color: var(--gui-ivory-muted);
 }
 
 .gui-showcase-section {
-  padding: 32px 30px;
+  padding: 24px 26px !important;
+  display: grid;
+  gap: 18px;
 }
 
 .gui-showcase-section-title {
+  margin: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  margin: 0 0 18px 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 17px;
+  color: var(--gui-ivory);
+  border-bottom: 1px solid rgba(214, 173, 96, 0.24);
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(214, 173, 96, 0.28);
-  font-size: 1.15rem;
-  color: #f7e6c4;
 }
 
-/* 9-Slice Multi-Ratio Verification Grid (Small / Medium / Large) */
 .gui-nineslice-demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
   align-items: start;
 }
 
 .gui-nineslice-box {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px;
-  box-sizing: border-box;
+  padding: 20px !important;
 }
 
-.gui-nineslice-box--sm {
-  width: 100%;
-  max-width: 320px;
-  min-height: 185px;
-}
-
-.gui-nineslice-box--md {
-  width: 100%;
-  max-width: 560px;
-  min-height: 250px;
-}
-
-.gui-nineslice-box--lg {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-height: 290px;
-}
-
-/* 4x4 Button Matrix Grid */
 .gui-btn-matrix {
   display: grid;
-  grid-template-columns: repeat(4, minmax(165px, 1fr));
-  gap: 14px 18px;
-  align-items: center;
-}
-
-/* Inputs, Checkboxes, Radios, Toggles, Sliders Grid */
-.gui-controls-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  align-items: center;
-}
-
-.gui-toggle-row {
-  display: flex;
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
-  flex-wrap: wrap;
-}
-
-.gui-sprite-icon {
-  display: inline-block;
-  vertical-align: middle;
-  object-fit: contain;
-}
-
-/* Lobby, Combat & Exploration Showcase Strips */
-.gui-lobby-showcase-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, 360px) minmax(240px, 310px) 1fr;
-  gap: 22px;
-  align-items: stretch;
 }
 
 .gui-hex-showcase-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   gap: 16px;
-  align-items: center;
-  justify-items: center;
-}
-
-.gui-node-showcase-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-  gap: 12px;
-  align-items: center;
-  justify-items: center;
 }
 
 .gui-asset-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px;
-  background: rgba(12, 16, 23, 0.68);
-  border: 1px solid rgba(214, 173, 96, 0.22);
-  border-radius: 8px;
+  gap: 10px;
+  padding: 14px 10px;
+  background: rgba(12, 16, 24, 0.72);
+  border: 1px solid rgba(214, 173, 96, 0.26);
+  border-radius: 3px;
   text-align: center;
-  width: 100%;
-  box-sizing: border-box;
+  font-size: 12px;
+  color: var(--gui-ivory-muted);
 }
 
 .gui-asset-card img {
   max-width: 100%;
-  height: auto;
   object-fit: contain;
-}
-
-.gui-asset-card span {
-  font-size: 0.76rem;
-  color: #d6c5a8;
-  line-height: 1.25;
-  word-break: break-word;
-}
-
-@media (max-width: 960px) {
-  .gui-btn-matrix {
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-  }
-  .gui-lobby-showcase-grid {
-    grid-template-columns: 1fr;
-  }
-  .gui-showcase-header {
-    padding: 26px 56px 30px 56px;
-  }
-}
-
-@media (max-width: 640px) {
-  body {
-    padding: 6px;
-  }
-  .app-header {
-    padding: 8px 12px;
-    height: auto;
-    min-height: 58px;
-    flex-wrap: wrap;
-  }
-  .logo {
-    min-width: 0;
-  }
-  .entry-sub-screen {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0 2px;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-  }
-  .recruit-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-  .recruit-header-right {
-    text-align: left;
-  }
-  .recruit-card,
-  .lobby-menu-card,
-  .server-list-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    padding: 14px 10px !important;
-    box-sizing: border-box !important;
-  }
-  .recruit-code {
-    word-break: break-all;
-    font-size: 11px;
-  }
-  .gui-nineslice-demo-grid,
-  .gui-controls-grid,
-  .gui-btn-matrix {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gui-nineslice-box--sm,
-  .gui-nineslice-box--md,
-  .gui-nineslice-box--lg {
-    max-width: 100%;
-    min-width: 0;
-    padding: 14px 10px;
-  }
-  .gui-skin-showcase-overlay {
-    padding: 12px 10px 52px 10px;
-  }
-  .gui-showcase-header {
-    background-image: none;
-    background-color: rgba(232, 213, 181, 0.96);
-    border: 3px solid #9b763c;
-    border-radius: 10px;
-    padding: 16px 16px;
-    min-height: auto;
-  }
-  .gui-showcase-section {
-    padding: 18px 12px;
-  }
-  .gui-skin-panel,
-  .kraft-paper,
-  .recruit-card,
-  .lobby-menu-card,
-  .server-list-card,
-  .team-card,
-  .role-command-panel,
-  .lobby-panel,
-  .modal-card,
-  .map-story,
-  .map-side {
-    border-width: 18px !important;
-    border-image-width: 22px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  .gui-skin-panel::before,
-  .kraft-paper::before,
-  #viewLobby .team-card::before,
-  #viewLobby .role-command-panel::before,
-  .recruit-card::before,
-  .lobby-menu-card::before,
-  .server-list-card::before,
-  .lobby-panel::before,
-  .modal-card::before,
-  .map-story::before,
-  .map-side::before {
-    top: -22px !important;
-    width: 72px !important;
-    height: 27px !important;
-  }
-  .gui-skin-panel::after,
-  .kraft-paper::after,
-  #viewLobby .team-card::after,
-  #viewLobby .role-command-panel::after,
-  .recruit-card::after,
-  .lobby-menu-card::after,
-  .server-list-card::after,
-  .lobby-panel::after,
-  .modal-card::after,
-  .map-story::after,
-  .map-side::after {
-    bottom: -22px !important;
-    width: 72px !important;
-    height: 27px !important;
-  }
-  .gui-skin-panel-rail-gems::before {
-    left: -22px;
-    width: 27px;
-    height: 50px;
-  }
-  .gui-skin-panel-rail-gems::after {
-    right: -22px;
-    width: 27px;
-    height: 50px;
-  }
-  .gui-skin-preview-fab {
-    right: 10px;
-    bottom: 10px;
-    min-height: 34px;
-    padding: 5px 12px !important;
-    font-size: 0.74rem;
-  }
 }

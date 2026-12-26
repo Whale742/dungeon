@@ -39,7 +39,7 @@
     const key=state.code+':'+roles.sort().join(',');if(adventureKey===key)return;
     adventureKey=key;const token=++generation;
     panel=document.createElement('div');panel.id='adventureAssetLoading';panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');
-    Object.assign(panel.style,{position:'fixed',bottom:'18px',right:'18px',width:'min(280px, calc(100vw - 36px))',boxSizing:'border-box',zIndex:'10000',background:'#0b1019 url("/assets/ui/gui-skin/inputs/panel-tooltip-dialog.png") center / 100% 100%',color:'#f1dfb7',border:'1px solid #b49b65',borderRadius:'8px',boxShadow:'0 8px 28px #0009',padding:'18px 22px',display:'grid',gap:'9px',fontSize:'13px',pointerEvents:'none'});
+    Object.assign(panel.style,{position:'fixed',bottom:'18px',right:'18px',width:'min(280px, calc(100vw - 36px))',boxSizing:'border-box',zIndex:'10000',background:'linear-gradient(180deg, rgba(22, 28, 40, 0.96), rgba(11, 14, 21, 0.98))',color:'#f4ead6',border:'1px solid rgba(214, 173, 96, 0.56)',borderRadius:'3px',boxShadow:'0 12px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 204, 0.14)',padding:'16px 18px',display:'grid',gap:'9px',fontSize:'13px',pointerEvents:'none'});
     const label=document.createElement('div');label.textContent='準備冒險素材…';const progress=document.createElement('progress');progress.max=1;progress.value=0;progress.setAttribute('aria-label','冒險素材載入進度');Object.assign(progress.style,{width:'100%',height:'9px',accentColor:'#cbb075'});
     const hint=document.createElement('small');hint.textContent='可繼續冒險，素材會在背景準備';hint.style.opacity='.8';panel.append(label,progress,hint);document.body.append(panel);
     try{
